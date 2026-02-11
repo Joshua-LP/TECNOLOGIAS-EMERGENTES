@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureHotel - Sistema de Seguridad de Información Hotelera</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ==================== LOGIN SCREEN ==================== -->
+        <div id="login-screen" class="screen">
+            <div class="login-wrapper">
+                <div class="login-left">
+                    <div class="login-branding">
+                        <div class="brand-icon">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <h1>SecureHotel</h1>
+                        <p>Sistema Integral de Gestión de Seguridad de la Información para el Sector Hotelero</p>
+                        <div class="features-list">
+                            <div class="feature-item">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Protección de Datos de Huéspedes</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-lock"></i>
+                                <span>Cifrado de Información Sensible</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Monitoreo en Tiempo Real</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-bell"></i>
+                                <span>Alertas de Seguridad</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-clipboard-check"></i>
+                                <span>Cumplimiento GDPR/PCI-DSS</span>
+                            </div>
+                        </div>
+                        <div class="case-study-badge">
+                            <i class="fas fa-building"></i>
+                            <span>Basado en Caso: Hotel Hyatt - Tecnologías Emergentes 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="login-right">
+                    <div class="login-container">
+                        <div class="login-header">
+                            <h2>Iniciar Sesión</h2>
+                            <p>Ingresa tus credenciales para acceder al sistema</p>
+                        </div>
+                        <form id="login-form" class="login-form">
+                            <div class="form-group">
+                                <label for="username">
+                                    <i class="fas fa-user"></i> Usuario
+                                </label>
+                                <input type="text" id="username" name="username" required 
+                                       placeholder="Ingresa tu usuario" autocomplete="username">
+                            </div>
+                            <div class="form-group">
+                                <label for="password">
+                                    <i class="fas fa-key"></i> Contraseña
+                                </label>
+                                <input type="password" id="password" name="password" required 
+                                       placeholder="Ingresa tu contraseña" autocomplete="current-password">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                            </button>
+                            <p id="login-error" class="error-message hidden"></p>
+                        </form>
+                        <div class="login-footer">
+                            <p>Demo: <strong>admin</strong> / <strong>admin123</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MAIN APPLICATION ==================== -->
+        <div id="main-screen" class="screen hidden">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="brand">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>SecureHotel</span>
+                    </div>
+                    <button class="sidebar-toggle" id="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="nav-item active" data-section="dashboard">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>Dashboard</span>
+                        </li>
+                        <li class="nav-item" data-section="huespedes">
+                            <i class="fas fa-users"></i>
+                            <span>Datos de Huéspedes</span>
+                        </li>
+                        <li class="nav-item" data-section="accesos">
+                            <i class="fas fa-door-open"></i>
+                            <span>Control de Accesos</span>
+                        </li>
+                        <li class="nav-item" data-section="incidentes">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Incidentes</span>
+                        </li>
+                        <li class="nav-item" data-section="documentos">
+                            <i class="fas fa-file-shield"></i>
+                            <span>Documentos Seguros</span>
+                        </li>
+                        <li class="nav-item" data-section="empleados">
+                            <i class="fas fa-id-badge"></i>
+                            <span>Empleados</span>
+                        </li>
+                        <li class="nav-item" data-section="riesgos">
+                            <i class="fas fa-triangle-exclamation"></i>
+                            <span>Análisis de Riesgos</span>
+                        </li>
+                        <li class="nav-item" data-section="auditoria">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Auditoría</span>
+                        </li>
+                        <li class="nav-item" data-section="configuracion">
+                            <i class="fas fa-cog"></i>
+                            <span>Configuración</span>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="user-info">
+                            <span id="user-name">Usuario</span>
+                            <span id="user-role" class="user-role">Rol</span>
+                        </div>
+                    </div>
+                    <button id="btn-logout" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Cerrar Sesión</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Top Bar -->
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <h2 id="section-title">Dashboard de Seguridad</h2>
+                    </div>
+                    <div class="topbar-right">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Buscar..." id="global-search">
+                        </div>
+                        <div class="topbar-actions">
+                            <button class="icon-btn" id="btn-notifications" title="Notificaciones">
+                                <i class="fas fa-bell"></i>
+                                <span class="badge-count" id="notification-count">3</span>
+                            </button>
+                            <button class="icon-btn" id="btn-alerts" title="Alertas de Seguridad">
+                                <i class="fas fa-shield-alt"></i>
+                                <span class="badge-count alert" id="alert-count">2</span>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Content Sections -->
+                <div class="content-wrapper">
+                    <!-- ==================== DASHBOARD ==================== -->
+                    <section id="section-dashboard" class="content-section active">
+                        <!-- Stats Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card stat-primary">
+                                <div class="stat-icon">
+                                    <i class="fas fa-bed"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="stat-huespedes">156</h3>
+                                    <p>Huéspedes Activos</p>
+                                </div>
+                                <div class="stat-trend up">
+                                    <i class="fas fa-arrow-up"></i> 12%
+                                </div>
+                            </div>
+                            <div class="stat-card stat-success">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="stat-accesos">1,234</h3>
+                                    <p>Accesos Seguros Hoy</p>
+                                </div>
+                                <div class="stat-trend up">
+                                    <i class="fas fa-arrow-up"></i> 5%
+                                </div>
+                            </div>
+                            <div class="stat-card stat-warning">
+                                <div class="stat-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="stat-alertas">7</h3>
+                                    <p>Alertas Pendientes</p>
+                                </div>
+                                <div class="stat-trend down">
+                                    <i class="fas fa-arrow-down"></i> 8%
+                                </div>
+                            </div>
+                            <div class="stat-card stat-danger">
+                                <div class="stat-icon">
+                                    <i class="fas fa-bug"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="stat-incidentes">3</h3>
+                                    <p>Incidentes Este Mes</p>
+                                </div>
+                                <div class="stat-trend neutral">
+                                    <i class="fas fa-minus"></i> 0%
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dashboard Panels -->
+                        <div class="dashboard-grid">
+                            <!-- Security Score -->
+                            <div class="card card-security-score">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-shield-alt"></i> Nivel de Seguridad</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="security-meter">
+                                        <div class="meter-circle" id="security-meter">
+                                            <svg viewBox="0 0 100 100">
+                                                <circle class="meter-bg" cx="50" cy="50" r="45"/>
+                                                <circle class="meter-fill" cx="50" cy="50" r="45" 
+                                                        stroke-dasharray="283" stroke-dashoffset="70"/>
+                                            </svg>
+                                            <div class="meter-value">
+                                                <span id="security-score">75</span>
+                                                <small>/ 100</small>
+                                            </div>
+                                        </div>
+                                        <div class="meter-label">
+                                            <span class="status-good">Estado: BUENO</span>
+                                        </div>
+                                    </div>
+                                    <div class="security-breakdown">
+                                        <div class="breakdown-item">
+                                            <span>Cifrado de Datos</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 95%"></div>
+                                            </div>
+                                            <span class="progress-value">95%</span>
+                                        </div>
+                                        <div class="breakdown-item">
+                                            <span>Control de Accesos</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 88%"></div>
+                                            </div>
+                                            <span class="progress-value">88%</span>
+                                        </div>
+                                        <div class="breakdown-item">
+                                            <span>Auditoría Activa</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 100%"></div>
+                                            </div>
+                                            <span class="progress-value">100%</span>
+                                        </div>
+                                        <div class="breakdown-item">
+                                            <span>Backups</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill warning" style="width: 60%"></div>
+                                            </div>
+                                            <span class="progress-value">60%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="card card-activity">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-history"></i> Actividad Reciente</h3>
+                                    <button class="btn btn-sm">Ver Todo</button>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="activity-list" id="activity-list">
+                                        <li class="activity-item">
+                                            <div class="activity-icon success">
+                                                <i class="fas fa-user-check"></i>
+                                            </div>
+                                            <div class="activity-content">
+                                                <p>Check-in realizado: <strong>María González</strong></p>
+                                                <span class="activity-time">Hace 5 minutos</span>
+                                            </div>
+                                        </li>
+                                        <li class="activity-item">
+                                            <div class="activity-icon warning">
+                                                <i class="fas fa-key"></i>
+                                            </div>
+                                            <div class="activity-content">
+                                                <p>Acceso a datos sensibles: <strong>Recepción</strong></p>
+                                                <span class="activity-time">Hace 12 minutos</span>
+                                            </div>
+                                        </li>
+                                        <li class="activity-item">
+                                            <div class="activity-icon info">
+                                                <i class="fas fa-file-alt"></i>
+                                            </div>
+                                            <div class="activity-content">
+                                                <p>Documento cifrado: <strong>Contrato_2026.pdf</strong></p>
+                                                <span class="activity-time">Hace 30 minutos</span>
+                                            </div>
+                                        </li>
+                                        <li class="activity-item">
+                                            <div class="activity-icon danger">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                            </div>
+                                            <div class="activity-content">
+                                                <p>Intento de acceso no autorizado bloqueado</p>
+                                                <span class="activity-time">Hace 1 hora</span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Alerts Panel -->
+                            <div class="card card-alerts">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-bell"></i> Alertas de Seguridad</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="alerts-list" id="alerts-list">
+                                        <div class="alert-item critical">
+                                            <div class="alert-icon">
+                                                <i class="fas fa-radiation"></i>
+                                            </div>
+                                            <div class="alert-content">
+                                                <h4>Brecha de Seguridad Potencial</h4>
+                                                <p>Se detectaron múltiples intentos de acceso fallidos desde IP desconocida</p>
+                                                <div class="alert-meta">
+                                                    <span><i class="fas fa-clock"></i> Hace 2 horas</span>
+                                                    <button class="btn btn-sm btn-danger">Investigar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="alert-item warning">
+                                            <div class="alert-icon">
+                                                <i class="fas fa-database"></i>
+                                            </div>
+                                            <div class="alert-content">
+                                                <h4>Backup Pendiente</h4>
+                                                <p>El backup programado no se ha ejecutado en las últimas 48 horas</p>
+                                                <div class="alert-meta">
+                                                    <span><i class="fas fa-clock"></i> Hace 1 día</span>
+                                                    <button class="btn btn-sm btn-warning">Ejecutar Ahora</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Data Protection Stats -->
+                            <div class="card card-protection">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-lock"></i> Protección de Datos</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="protection-stats">
+                                        <div class="protection-item">
+                                            <div class="protection-icon">
+                                                <i class="fas fa-database"></i>
+                                            </div>
+                                            <div class="protection-info">
+                                                <h4>1,234</h4>
+                                                <p>Registros Cifrados</p>
+                                            </div>
+                                        </div>
+                                        <div class="protection-item">
+                                            <div class="protection-icon">
+                                                <i class="fas fa-file-shield"></i>
+                                            </div>
+                                            <div class="protection-info">
+                                                <h4>567</h4>
+                                                <p>Documentos Protegidos</p>
+                                            </div>
+                                        </div>
+                                        <div class="protection-item">
+                                            <div class="protection-icon">
+                                                <i class="fas fa-user-shield"></i>
+                                            </div>
+                                            <div class="protection-info">
+                                                <h4>890</h4>
+                                                <p>Datos de Huéspedes</p>
+                                            </div>
+                                        </div>
+                                        <div class="protection-item">
+                                            <div class="protection-icon">
+                                                <i class="fas fa-credit-card"></i>
+                                            </div>
+                                            <div class="protection-info">
+                                                <h4>456</h4>
+                                                <p>Transacciones Seguras</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== HUESPEDES ==================== -->
+                    <section id="section-huespedes" class="content-section">
+                        <div class="section-header">
+                            <div class="section-actions">
+                                <button class="btn btn-primary" id="btn-nuevo-huesped">
+                                    <i class="fas fa-plus"></i> Nuevo Huésped
+                                </button>
+                                <button class="btn btn-outline" id="btn-exportar-huespedes">
+                                    <i class="fas fa-download"></i> Exportar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-users"></i> Gestión de Datos de Huéspedes (Cifrado Activo)</h3>
+                                <div class="card-tools">
+                                    <input type="text" placeholder="Buscar huésped..." id="buscar-huesped" class="input-search">
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <table class="data-table" id="tabla-huespedes">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Nombre Completo</th>
+                                            <th>Documento</th>
+                                            <th>Email</th>
+                                            <th>Habitación</th>
+                                            <th>Check-in</th>
+                                            <th>Check-out</th>
+                                            <th>Estado Datos</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="huespedes-body">
+                                        <!-- Se llena dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Modal Nuevo Huésped -->
+                        <div class="modal" id="modal-huesped">
+                            <div class="modal-content modal-lg">
+                                <div class="modal-header">
+                                    <h3><i class="fas fa-user-plus"></i> Registro de Huésped</h3>
+                                    <button class="modal-close" id="close-modal-huesped">&times;</button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="form-huesped">
+                                        <div class="form-grid">
+                                            <div class="form-group">
+                                                <label>Nombre Completo *</label>
+                                                <input type="text" name="nombre" required placeholder="Nombre y apellidos">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Tipo de Documento *</label>
+                                                <select name="tipo_documento" required>
+                                                    <option value="">Seleccionar...</option>
+                                                    <option value="dni">DNI</option>
+                                                    <option value="pasaporte">Pasaporte</option>
+                                                    <option value="cedula">Cédula</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Número de Documento *</label>
+                                                <input type="text" name="num_documento" required placeholder="Número">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Email *</label>
+                                                <input type="email" name="email" required placeholder="correo@ejemplo.com">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Teléfono</label>
+                                                <input type="tel" name="telefono" placeholder="+51 999 999 999">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Nacionalidad</label>
+                                                <input type="text" name="nacionalidad" placeholder="País de origen">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Habitación *</label>
+                                                <select name="habitacion" required>
+                                                    <option value="">Seleccionar...</option>
+                                                    <option value="101">101 - Suite Presidencial</option>
+                                                    <option value="102">102 - Suite Ejecutiva</option>
+                                                    <option value="201">201 - Doble Estándar</option>
+                                                    <option value="202">202 - Simple</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Fecha Check-in *</label>
+                                                <input type="date" name="checkin" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Fecha Check-out *</label>
+                                                <input type="date" name="checkout" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Tarjeta de Crédito</label>
+                                                <input type="text" name="tarjeta" placeholder="**** **** **** 1234">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" name="cifrar_datos" checked>
+                                                <span><i class="fas fa-lock"></i> Cifrar datos sensibles automáticamente (AES-256)</span>
+                                            </label>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" name="consentimiento" required>
+                                                <span><i class="fas fa-check-circle"></i> El huésped ha dado consentimiento para el tratamiento de datos (GDPR/LOPD)</span>
+                                            </label>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn btn-outline" id="btn-cancelar-huesped">Cancelar</button>
+                                    <button class="btn btn-primary" id="btn-guardar-huesped">
+                                        <i class="fas fa-save"></i> Guardar Huésped
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== CONTROL DE ACCESOS ==================== -->
+                    <section id="section-accesos" class="content-section">
+                        <div class="access-grid">
+                            <div class="card card-access-log">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-door-open"></i> Registro de Accesos al Sistema</h3>
+                                    <div class="card-tools">
+                                        <select id="filtro-acceso">
+                                            <option value="todos">Todos los accesos</option>
+                                            <option value="exitosos">Solo exitosos</option>
+                                            <option value="fallidos">Solo fallidos</option>
+                                            <option value="bloqueados">Bloqueados</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Fecha/Hora</th>
+                                                <th>Usuario</th>
+                                                <th>Área/Sistema</th>
+                                                <th>IP</th>
+                                                <th>Estado</th>
+                                                <th>Detalle</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="accesos-body">
+                                            <!-- Se llena dinámicamente -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="card card-access-stats">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-chart-bar"></i> Estadísticas de Acceso</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="access-summary">
+                                        <div class="summary-item success">
+                                            <i class="fas fa-check-circle"></i>
+                                            <div>
+                                                <h4>1,234</h4>
+                                                <p>Accesos Exitosos</p>
+                                            </div>
+                                        </div>
+                                        <div class="summary-item warning">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            <div>
+                                                <h4>23</h4>
+                                                <p>Intentos Fallidos</p>
+                                            </div>
+                                        </div>
+                                        <div class="summary-item danger">
+                                            <i class="fas fa-ban"></i>
+                                            <div>
+                                                <h4>5</h4>
+                                                <p>Accesos Bloqueados</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="access-chart" id="access-chart">
+                                        <div class="chart-bars">
+                                            <div class="chart-bar" style="--height: 80%">
+                                                <span class="bar-value">156</span>
+                                                <span class="bar-label">Lun</span>
+                                            </div>
+                                            <div class="chart-bar" style="--height: 90%">
+                                                <span class="bar-value">178</span>
+                                                <span class="bar-label">Mar</span>
+                                            </div>
+                                            <div class="chart-bar" style="--height: 75%">
+                                                <span class="bar-value">145</span>
+                                                <span class="bar-label">Mié</span>
+                                            </div>
+                                            <div class="chart-bar" style="--height: 95%">
+                                                <span class="bar-value">189</span>
+                                                <span class="bar-label">Jue</span>
+                                            </div>
+                                            <div class="chart-bar" style="--height: 100%">
+                                                <span class="bar-value">203</span>
+                                                <span class="bar-label">Vie</span>
+                                            </div>
+                                            <div class="chart-bar" style="--height: 85%">
+                                                <span class="bar-value">167</span>
+                                                <span class="bar-label">Sáb</span>
+                                            </div>
+                                            <div class="chart-bar" style="--height: 70%">
+                                                <span class="bar-value">140</span>
+                                                <span class="bar-label">Dom</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== INCIDENTES ==================== -->
+                    <section id="section-incidentes" class="content-section">
+                        <div class="section-header">
+                            <div class="section-actions">
+                                <button class="btn btn-danger" id="btn-reportar-incidente">
+                                    <i class="fas fa-plus"></i> Reportar Incidente
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="incidents-grid">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-exclamation-triangle"></i> Incidentes de Seguridad</h3>
+                                    <div class="card-tools">
+                                        <select id="filtro-incidente">
+                                            <option value="todos">Todos</option>
+                                            <option value="abierto">Abiertos</option>
+                                            <option value="investigando">En investigación</option>
+                                            <option value="resuelto">Resueltos</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="incidents-list" id="incidents-list">
+                                        <!-- Se llena dinámicamente -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Incident Stats -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-chart-pie"></i> Resumen de Incidentes</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="incident-stats">
+                                        <div class="stat-ring">
+                                            <svg viewBox="0 0 100 100">
+                                                <circle class="ring-bg" cx="50" cy="50" r="40"/>
+                                                <circle class="ring-critical" cx="50" cy="50" r="40"/>
+                                                <circle class="ring-high" cx="50" cy="50" r="40"/>
+                                                <circle class="ring-medium" cx="50" cy="50" r="40"/>
+                                            </svg>
+                                            <div class="ring-center">
+                                                <span id="total-incidents">12</span>
+                                                <small>Total</small>
+                                            </div>
+                                        </div>
+                                        <div class="stat-legend">
+                                            <div class="legend-item">
+                                                <span class="legend-color critical"></span>
+                                                <span>Críticos: 2</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color high"></span>
+                                                <span>Altos: 3</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color medium"></span>
+                                                <span>Medios: 5</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color low"></span>
+                                                <span>Bajos: 2</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modal Reportar Incidente -->
+                        <div class="modal" id="modal-incidente">
+                            <div class="modal-content modal-lg">
+                                <div class="modal-header">
+                                    <h3><i class="fas fa-exclamation-triangle"></i> Reportar Incidente de Seguridad</h3>
+                                    <button class="modal-close" id="close-modal-incidente">&times;</button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="form-incidente">
+                                        <div class="form-grid">
+                                            <div class="form-group full-width">
+                                                <label>Título del Incidente *</label>
+                                                <input type="text" name="titulo" required placeholder="Descripción breve">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Tipo de Incidente *</label>
+                                                <select name="tipo" required>
+                                                    <option value="">Seleccionar...</option>
+                                                    <option value="brecha_datos">Brecha de Datos</option>
+                                                    <option value="acceso_no_autorizado">Acceso No Autorizado</option>
+                                                    <option value="malware">Malware/Virus</option>
+                                                    <option value="phishing">Phishing</option>
+                                                    <option value="denegacion_servicio">Denegación de Servicio</option>
+                                                    <option value="otro">Otro</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Severidad *</label>
+                                                <select name="severidad" required>
+                                                    <option value="">Seleccionar...</option>
+                                                    <option value="critico">Crítico</option>
+                                                    <option value="alto">Alto</option>
+                                                    <option value="medio">Medio</option>
+                                                    <option value="bajo">Bajo</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group full-width">
+                                                <label>Descripción Detallada *</label>
+                                                <textarea name="descripcion" rows="4" required></textarea>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Sistemas Afectados</label>
+                                                <input type="text" name="sistemas" placeholder="Ej: PMS, Base de datos">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Datos Comprometidos</label>
+                                                <input type="text" name="datos" placeholder="Ej: Emails, tarjetas">
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn btn-outline" id="btn-cancelar-incidente">Cancelar</button>
+                                    <button class="btn btn-danger" id="btn-guardar-incidente">
+                                        <i class="fas fa-exclamation-triangle"></i> Reportar Incidente
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== DOCUMENTOS SEGUROS ==================== -->
+                    <section id="section-documentos" class="content-section">
+                        <div class="section-header">
+                            <div class="section-actions">
+                                <button class="btn btn-primary" id="btn-subir-documento">
+                                    <i class="fas fa-upload"></i> Subir Documento
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-file-shield"></i> Documentos Protegidos (Cifrado AES-256)</h3>
+                                <div class="card-tools">
+                                    <input type="text" placeholder="Buscar documento..." class="input-search">
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="documents-grid" id="documents-grid">
+                                    <!-- Se llena dinámicamente -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upload Modal -->
+                        <div class="modal" id="modal-documento">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h3><i class="fas fa-upload"></i> Subir Documento Seguro</h3>
+                                    <button class="modal-close" id="close-modal-documento">&times;</button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="form-documento">
+                                        <div class="form-group">
+                                            <label>Categoría *</label>
+                                            <select name="categoria" required>
+                                                <option value="">Seleccionar...</option>
+                                                <option value="contratos">Contratos</option>
+                                                <option value="identificaciones">Identificaciones</option>
+                                                <option value="financieros">Documentos Financieros</option>
+                                                <option value="rrhh">Recursos Humanos</option>
+                                                <option value="huespedes">Datos de Huéspedes</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Nivel de Confidencialidad *</label>
+                                            <select name="nivel" required>
+                                                <option value="">Seleccionar...</option>
+                                                <option value="publico">Público</option>
+                                                <option value="interno">Uso Interno</option>
+                                                <option value="confidencial">Confidencial</option>
+                                                <option value="restringido">Restringido</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Archivo *</label>
+                                            <div class="upload-area" id="upload-area">
+                                                <input type="file" id="file-upload" name="archivo" required>
+                                                <div class="upload-placeholder">
+                                                    <i class="fas fa-cloud-upload-alt"></i>
+                                                    <p>Arrastra un archivo o haz clic para seleccionar</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" name="cifrar" checked>
+                                                <span><i class="fas fa-lock"></i> Cifrar documento (AES-256)</span>
+                                            </label>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn btn-outline" id="btn-cancelar-documento">Cancelar</button>
+                                    <button class="btn btn-primary" id="btn-guardar-documento">
+                                        <i class="fas fa-upload"></i> Subir Documento
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== EMPLEADOS ==================== -->
+                    <section id="section-empleados" class="content-section">
+                        <div class="section-header">
+                            <div class="section-actions">
+                                <button class="btn btn-primary" id="btn-nuevo-empleado">
+                                    <i class="fas fa-plus"></i> Nuevo Empleado
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-id-badge"></i> Gestión de Empleados y Permisos de Acceso</h3>
+                            </div>
+                            <div class="card-body">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Empleado</th>
+                                            <th>Cargo</th>
+                                            <th>Departamento</th>
+                                            <th>Nivel de Acceso</th>
+                                            <th>Último Acceso</th>
+                                            <th>Estado</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="empleados-body">
+                                        <!-- Se llena dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== ANÁLISIS DE RIESGOS ==================== -->
+                    <section id="section-riesgos" class="content-section">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-triangle-exclamation"></i> Análisis de Riesgos - Matriz de Amenazas y Vulnerabilidades</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="risk-matrix">
+                                    <div class="risk-category">
+                                        <h4><i class="fas fa-virus"></i> Amenazas Identificadas</h4>
+                                        <div class="risk-list">
+                                            <div class="risk-item critical">
+                                                <div class="risk-header">
+                                                    <span class="risk-level">CRÍTICO</span>
+                                                    <h5>Ataques de Ransomware</h5>
+                                                </div>
+                                                <p>Riesgo de cifrado malicioso de bases de datos de huéspedes</p>
+                                                <div class="risk-meta">
+                                                    <span>Probabilidad: Alta</span>
+                                                    <span>Impacto: Muy Alto</span>
+                                                </div>
+                                            </div>
+                                            <div class="risk-item high">
+                                                <div class="risk-header">
+                                                    <span class="risk-level">ALTO</span>
+                                                    <h5>Phishing a Empleados</h5>
+                                                </div>
+                                                <p>Correos fraudulentos para obtener credenciales de acceso</p>
+                                                <div class="risk-meta">
+                                                    <span>Probabilidad: Alta</span>
+                                                    <span>Impacto: Alto</span>
+                                                </div>
+                                            </div>
+                                            <div class="risk-item medium">
+                                                <div class="risk-header">
+                                                    <span class="risk-level">MEDIO</span>
+                                                    <h5>Acceso Físico No Autorizado</h5>
+                                                </div>
+                                                <p>Personal no autorizado accediendo a áreas de servidores</p>
+                                                <div class="risk-meta">
+                                                    <span>Probabilidad: Media</span>
+                                                    <span>Impacto: Alto</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="risk-category">
+                                        <h4><i class="fas fa-shield-halved"></i> Vulnerabilidades</h4>
+                                        <div class="risk-list">
+                                            <div class="risk-item high">
+                                                <div class="risk-header">
+                                                    <span class="risk-level">ALTO</span>
+                                                    <h5>Contraseñas Débiles</h5>
+                                                </div>
+                                                <p>Usuarios con contraseñas que no cumplen políticas de seguridad</p>
+                                                <div class="risk-actions">
+                                                    <button class="btn btn-sm btn-primary">Forzar Cambio</button>
+                                                </div>
+                                            </div>
+                                            <div class="risk-item medium">
+                                                <div class="risk-header">
+                                                    <span class="risk-level">MEDIO</span>
+                                                    <h5>Software Desactualizado</h5>
+                                                </div>
+                                                <p>Sistemas PMS con parches de seguridad pendientes</p>
+                                                <div class="risk-actions">
+                                                    <button class="btn btn-sm btn-warning">Programar Update</button>
+                                                </div>
+                                            </div>
+                                            <div class="risk-item low">
+                                                <div class="risk-header">
+                                                    <span class="risk-level">BAJO</span>
+                                                    <h5>Logs Incompletos</h5>
+                                                </div>
+                                                <p>Algunas acciones no están siendo registradas en auditoría</p>
+                                                <div class="risk-actions">
+                                                    <button class="btn btn-sm btn-outline">Configurar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="risk-category">
+                                        <h4><i class="fas fa-database"></i> Activos de Información</h4>
+                                        <div class="assets-grid">
+                                            <div class="asset-card">
+                                                <div class="asset-icon critical">
+                                                    <i class="fas fa-credit-card"></i>
+                                                </div>
+                                                <h5>Datos de Tarjetas</h5>
+                                                <p>Información de pago de huéspedes</p>
+                                                <span class="asset-classification">RESTRINGIDO</span>
+                                            </div>
+                                            <div class="asset-card">
+                                                <div class="asset-icon high">
+                                                    <i class="fas fa-id-card"></i>
+                                                </div>
+                                                <h5>Datos Personales</h5>
+                                                <p>DNI, pasaportes, direcciones</p>
+                                                <span class="asset-classification">CONFIDENCIAL</span>
+                                            </div>
+                                            <div class="asset-card">
+                                                <div class="asset-icon medium">
+                                                    <i class="fas fa-calendar-check"></i>
+                                                </div>
+                                                <h5>Reservas</h5>
+                                                <p>Historial de reservaciones</p>
+                                                <span class="asset-classification">INTERNO</span>
+                                            </div>
+                                            <div class="asset-card">
+                                                <div class="asset-icon low">
+                                                    <i class="fas fa-concierge-bell"></i>
+                                                </div>
+                                                <h5>Servicios</h5>
+                                                <p>Catálogo de servicios</p>
+                                                <span class="asset-classification">PÚBLICO</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Risk Evaluation Matrix -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-th"></i> Matriz de Evaluación de Impacto</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="impact-matrix">
+                                    <div class="matrix-header">
+                                        <span></span>
+                                        <span>Bajo</span>
+                                        <span>Medio</span>
+                                        <span>Alto</span>
+                                        <span>Crítico</span>
+                                    </div>
+                                    <div class="matrix-row">
+                                        <span class="row-label">Alta</span>
+                                        <div class="matrix-cell medium">3</div>
+                                        <div class="matrix-cell high">6</div>
+                                        <div class="matrix-cell critical">9</div>
+                                        <div class="matrix-cell critical">12</div>
+                                    </div>
+                                    <div class="matrix-row">
+                                        <span class="row-label">Media</span>
+                                        <div class="matrix-cell low">2</div>
+                                        <div class="matrix-cell medium">4</div>
+                                        <div class="matrix-cell high">6</div>
+                                        <div class="matrix-cell critical">8</div>
+                                    </div>
+                                    <div class="matrix-row">
+                                        <span class="row-label">Baja</span>
+                                        <div class="matrix-cell low">1</div>
+                                        <div class="matrix-cell low">2</div>
+                                        <div class="matrix-cell medium">3</div>
+                                        <div class="matrix-cell high">4</div>
+                                    </div>
+                                    <div class="matrix-footer">
+                                        <span>Probabilidad / Impacto →</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== AUDITORÍA ==================== -->
+                    <section id="section-auditoria" class="content-section">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-clipboard-list"></i> Registro de Auditoría - Trazabilidad Completa</h3>
+                                <div class="card-tools">
+                                    <input type="date" id="fecha-inicio" class="input-date">
+                                    <input type="date" id="fecha-fin" class="input-date">
+                                    <button class="btn btn-sm btn-outline" id="btn-filtrar-auditoria">
+                                        <i class="fas fa-filter"></i> Filtrar
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" id="btn-exportar-auditoria">
+                                        <i class="fas fa-download"></i> Exportar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha/Hora</th>
+                                            <th>Usuario</th>
+                                            <th>Acción</th>
+                                            <th>Recurso</th>
+                                            <th>IP</th>
+                                            <th>Resultado</th>
+                                            <th>Detalles</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="auditoria-body">
+                                        <!-- Se llena dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== CONFIGURACIÓN ==================== -->
+                    <section id="section-configuracion" class="content-section">
+                        <div class="settings-grid">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-shield-alt"></i> Políticas de Seguridad</h3>
+                                </div>
+                                <div class="card-body">
+                                    <form id="form-politicas">
+                                        <div class="setting-item">
+                                            <div class="setting-info">
+                                                <h4>Cifrado Automático AES-256</h4>
+                                                <p>Cifrar automáticamente todos los datos sensibles de huéspedes</p>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                        <div class="setting-item">
+                                            <div class="setting-info">
+                                                <h4>Autenticación de Dos Factores (2FA)</h4>
+                                                <p>Requerir 2FA para todos los usuarios con acceso a datos sensibles</p>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                        <div class="setting-item">
+                                            <div class="setting-info">
+                                                <h4>Bloqueo por Intentos Fallidos</h4>
+                                                <p>Bloquear cuenta después de 3 intentos fallidos de login</p>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                        <div class="setting-item">
+                                            <div class="setting-info">
+                                                <h4>Alertas de Seguridad por Email</h4>
+                                                <p>Enviar alertas de seguridad críticas al administrador</p>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                        <div class="setting-item">
+                                            <div class="setting-info">
+                                                <h4>Retención de Logs de Auditoría</h4>
+                                                <p>Período de retención de registros</p>
+                                            </div>
+                                            <select class="input-select">
+                                                <option value="30">30 días</option>
+                                                <option value="90" selected>90 días</option>
+                                                <option value="180">180 días</option>
+                                                <option value="365">1 año</option>
+                                            </select>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-database"></i> Backup y Recuperación</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="backup-status">
+                                        <div class="backup-info">
+                                            <h4>Último Backup</h4>
+                                            <p>09/02/2026 03:00 AM</p>
+                                            <span class="badge badge-success">Completado</span>
+                                        </div>
+                                        <div class="backup-info">
+                                            <h4>Próximo Backup</h4>
+                                            <p>11/02/2026 03:00 AM</p>
+                                            <span class="badge badge-info">Programado</span>
+                                        </div>
+                                    </div>
+                                    <div class="backup-actions">
+                                        <button class="btn btn-primary" id="btn-backup-now">
+                                            <i class="fas fa-download"></i> Crear Backup Ahora
+                                        </button>
+                                        <button class="btn btn-outline" id="btn-restore">
+                                            <i class="fas fa-undo"></i> Restaurar Backup
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card full-width">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-file-alt"></i> Cumplimiento Normativo</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="compliance-grid">
+                                        <div class="compliance-item">
+                                            <div class="compliance-icon success">
+                                                <i class="fas fa-check-circle"></i>
+                                            </div>
+                                            <div class="compliance-info">
+                                                <h4>GDPR / RGPD</h4>
+                                                <p>Reglamento General de Protección de Datos (UE)</p>
+                                            </div>
+                                            <span class="badge badge-success">Cumple</span>
+                                        </div>
+                                        <div class="compliance-item">
+                                            <div class="compliance-icon success">
+                                                <i class="fas fa-check-circle"></i>
+                                            </div>
+                                            <div class="compliance-info">
+                                                <h4>PCI-DSS</h4>
+                                                <p>Estándar de Seguridad de Datos para Tarjetas de Pago</p>
+                                            </div>
+                                            <span class="badge badge-success">Cumple</span>
+                                        </div>
+                                        <div class="compliance-item">
+                                            <div class="compliance-icon warning">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                            </div>
+                                            <div class="compliance-info">
+                                                <h4>ISO 27001</h4>
+                                                <p>Sistema de Gestión de Seguridad de la Información</p>
+                                            </div>
+                                            <span class="badge badge-warning">En Proceso</span>
+                                        </div>
+                                        <div class="compliance-item">
+                                            <div class="compliance-icon success">
+                                                <i class="fas fa-check-circle"></i>
+                                            </div>
+                                            <div class="compliance-info">
+                                                <h4>LOPD</h4>
+                                                <p>Ley Orgánica de Protección de Datos</p>
+                                            </div>
+                                            <span class="badge badge-success">Cumple</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading" class="loading-overlay hidden">
+            <div class="loading-spinner">
+                <i class="fas fa-shield-alt fa-spin"></i>
+                <p>Procesando...</p>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
